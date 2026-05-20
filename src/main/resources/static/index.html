@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical Schedule</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">MS</span>
+        <div>
+          <strong>Medical Schedule</strong>
+          <span>Gestao clinica</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegacao principal">
+        <button class="nav-item active" data-view="dashboard" type="button">Painel</button>
+        <button class="nav-item" data-view="appointments" type="button">Consultas</button>
+        <button class="nav-item" data-view="patients" type="button">Pacientes</button>
+        <button class="nav-item" data-view="doctors" type="button">Medicos</button>
+        <button class="nav-item" data-view="specialties" type="button">Especialidades</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="view-eyebrow">Operacao</p>
+          <h1 id="view-title">Painel</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="api-state" id="api-state">API</span>
+          <button class="secondary-button" id="refresh-button" type="button">Atualizar</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="metrics-grid">
+          <article class="metric">
+            <span>Consultas</span>
+            <strong id="metric-appointments">0</strong>
+          </article>
+          <article class="metric">
+            <span>Pacientes</span>
+            <strong id="metric-patients">0</strong>
+          </article>
+          <article class="metric">
+            <span>Medicos</span>
+            <strong id="metric-doctors">0</strong>
+          </article>
+          <article class="metric">
+            <span>Especialidades</span>
+            <strong id="metric-specialties">0</strong>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Proximas consultas</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Paciente</th>
+                  <th>Medico</th>
+                  <th>Sala</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-appointments"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="appointments-view">
+        <section class="split-layout">
+          <form class="panel form-panel" id="appointment-form">
+            <div class="panel-header">
+              <h2 id="appointment-form-title">Nova consulta</h2>
+              <button class="ghost-button" id="appointment-clear" type="button">Limpar</button>
+            </div>
+            <input type="hidden" id="appointment-id">
+            <label>
+              Paciente
+              <select id="appointment-patient" required></select>
+            </label>
+            <label>
+              Medico
+              <select id="appointment-doctor" required></select>
+            </label>
+            <label>
+              Data e horario
+              <input id="appointment-scheduled-at" type="datetime-local" required>
+            </label>
+            <label>
+              Sala
+              <input id="appointment-room" type="text" maxlength="30" required>
+            </label>
+            <button class="primary-button" type="submit">Salvar consulta</button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Consultas</h2>
+              <input class="search-input" id="appointment-search" type="search" placeholder="Buscar">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Paciente</th>
+                    <th>Medico</th>
+                    <th>Sala</th>
+                    <th>Status</th>
+                    <th>Acoes</th>
+                  </tr>
+                </thead>
+                <tbody id="appointments-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="view" id="patients-view">
+        <section class="split-layout">
+          <form class="panel form-panel" id="patient-form">
+            <div class="panel-header">
+              <h2 id="patient-form-title">Novo paciente</h2>
+              <button class="ghost-button" id="patient-clear" type="button">Limpar</button>
+            </div>
+            <input type="hidden" id="patient-id">
+            <label>Nome<input id="patient-name" type="text" maxlength="120" required></label>
+            <label>CPF<input id="patient-cpf" type="text" maxlength="14" required></label>
+            <label>E-mail<input id="patient-email" type="email" maxlength="160"></label>
+            <label>Telefone<input id="patient-phone" type="text" maxlength="20" required></label>
+            <button class="primary-button" type="submit">Salvar paciente</button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Pacientes</h2>
+              <input class="search-input" id="patient-search" type="search" placeholder="Buscar">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Acoes</th>
+                  </tr>
+                </thead>
+                <tbody id="patients-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="view" id="doctors-view">
+        <section class="split-layout">
+          <form class="panel form-panel" id="doctor-form">
+            <div class="panel-header">
+              <h2 id="doctor-form-title">Novo medico</h2>
+              <button class="ghost-button" id="doctor-clear" type="button">Limpar</button>
+            </div>
+            <input type="hidden" id="doctor-id">
+            <label>Nome<input id="doctor-name" type="text" maxlength="120" required></label>
+            <label>CRM<input id="doctor-crm" type="text" maxlength="20" required></label>
+            <label>E-mail<input id="doctor-email" type="email" maxlength="160"></label>
+            <label>
+              Especialidade
+              <select id="doctor-specialty" required></select>
+            </label>
+            <button class="primary-button" type="submit">Salvar medico</button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Medicos</h2>
+              <input class="search-input" id="doctor-search" type="search" placeholder="Buscar">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>CRM</th>
+                    <th>E-mail</th>
+                    <th>Especialidade</th>
+                    <th>Acoes</th>
+                  </tr>
+                </thead>
+                <tbody id="doctors-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="view" id="specialties-view">
+        <section class="split-layout">
+          <form class="panel form-panel" id="specialty-form">
+            <div class="panel-header">
+              <h2 id="specialty-form-title">Nova especialidade</h2>
+              <button class="ghost-button" id="specialty-clear" type="button">Limpar</button>
+            </div>
+            <input type="hidden" id="specialty-id">
+            <label>Nome<input id="specialty-name" type="text" maxlength="80" required></label>
+            <button class="primary-button" type="submit">Salvar especialidade</button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Especialidades</h2>
+              <input class="search-input" id="specialty-search" type="search" placeholder="Buscar">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Acoes</th>
+                  </tr>
+                </thead>
+                <tbody id="specialties-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

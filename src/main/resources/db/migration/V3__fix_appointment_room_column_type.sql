@@ -1,0 +1,3 @@
+ALTER TABLE appointments
+    ALTER COLUMN room TYPE VARCHAR(100)
+    USING room::VARCHAR(100);

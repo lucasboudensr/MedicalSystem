@@ -1,0 +1,3 @@
+ALTER TABLE patients
+    ALTER COLUMN cpf TYPE VARCHAR(14)
+    USING cpf::VARCHAR(14);
